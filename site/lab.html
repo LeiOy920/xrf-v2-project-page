@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f2">
+<title>Interactive Lab · XRF V2</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lab.css">
+<script defer src="assets/lab/index.js"></script>
+<script defer src="assets/lab/test.js"></script>
+<script defer src="assets/lab/train.js"></script>
+<script defer src="assets/lab/mlp.js"></script>
+<script defer src="assets/lab/inference.js"></script>
+<script defer src="lab.js"></script>
+<script defer src="sensors.js"></script>
+<script defer src="coverage.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M3 11V8q0-2 2-2h15l-3-3m3 3-3 3m4 4v3q0 2-2 2H4l3 3m-3-3 3-3"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><circle cx="10.2" cy="10.2" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="m9 4 11 11m-10-10-4 7-3 1 8 8 1-3 7-4M3 21l4-4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="shuffle-icon" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3l-3-3m3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3l-3-3m3 3-3 3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></symbol>
+</svg>
+<header><div class="shell top">
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="">XRF V2 <span>Interactive Lab</span></a>
+<nav aria-label="Interactive Lab tools"><a href="#explorer">Recordings</a><a href="#coverage">Coverage</a><a href="#sensors">Sensor lab</a></nav>
+<a class="return" href="index.html#supplementary"><svg aria-hidden="true"><use href="#back"/></svg> Project page</a>
+</div></header>
+<main class="shell">
+<section id="explorer" class="view">
+<div class="lead"><div><h1>Recording explorer</h1><p>Filter the original split and follow an action across the sensors.</p></div>
+<div class="counts"><span><b id="n-records">853</b> recordings</span><span><b id="n-actions"></b> <small id="unit-actions">intervals</small></span><span><b id="n-time"></b> <small id="unit-time">total time</small></span></div></div>
+<div class="filters">
+<label class="find"><svg><use href="#search"/></svg><input id="search-id" type="search" placeholder="ID or action" aria-label="Find an ID or an action"></label>
+<select id="room" aria-label="Room"><option value="">All rooms</option><option>Dining room</option><option>Study room</option><option>Bedroom</option></select>
+<select id="category" aria-label="Action class"><option value="">All actions</option></select>
+<select id="person" aria-label="Participant"><option value="">All participants</option></select>
+<select id="split" aria-label="Data split"><option value="">Both splits</option><option value="test">Test</option><option value="train">Train</option></select>
+<button id="clear">Reset</button>
+<button class="button" id="shuffle"><svg><use href="#shuffle-icon"/></svg> Random</button>
+</div>
+<div class="desk">
+<aside class="library box">
+  <div class="strip"><span id="matches" class="tag"></span><select id="sort" aria-label="Sort recordings"><option value="id">By ID</option><option value="short">Shortest</option><option value="long">Longest</option><option value="many">Most actions</option></select></div>
+  <div id="library-list"></div>
+  <div class="paginator"><button id="earlier" title="Previous page" aria-label="Previous page"><svg><use href="#back"/></svg></button><span id="page-count"></span><button id="later" title="Next page" aria-label="Next page"><svg><use href="#forward"/></svg></button></div>
+</aside>
+<div class="box empty" id="empty" hidden><h2>No recordings match</h2><p>Try another action or remove a filter.</p><button class="button" id="clear-empty">Show all recordings</button></div>
+<article class="monitor box" id="monitor">
+<div class="now">
+  <img id="scene" width="116" height="91" alt="Room layout from Figure 2">
+  <div class="now-text"><div class="tag" id="location"></div><h2 id="label"></h2><div id="interval-info"></div></div>
+  <button id="save" class="button"><svg><use href="#down"/></svg>CSV</button>
+</div>
+<div class="scope-inset">
+  <div class="channels" id="channels" role="group" aria-label="Choose visible channels"></div>
+  <div id="scope">
+    <div id="signals"></div>
+    <div id="region"><div id="window"></div><div id="cursor-line"></div><input type="range" min="0" step="0.02" id="scrub" aria-label="Seek in recording"></div>
+  </div>
+  <div id="scale"></div>
+  <div id="blocks" role="group" aria-label="Select an action"></div>
+</div>
+<div class="transport">
+  <button id="previous" title="Previous interval" aria-label="Previous interval"><svg><use href="#prev"/></svg></button>
+  <button id="start" class="round" aria-label="Play"><svg><use href="#play"/></svg></button>
+  <button id="following" title="Next interval" aria-label="Next interval"><svg><use href="#next"/></svg></button>
+  <output id="counter" for="scrub"></output>
+  <select id="rate" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  <button class="tool" id="repeat" aria-pressed="false" title="Loop selected action" aria-label="Loop selected action"><svg><use href="#loop"/></svg><span>Loop</span></button>
+  <button class="tool" id="zoom" aria-pressed="false" title="Focus on this action" aria-label="Focus on this action"><svg><use href="#focus"/></svg><span>Focus</span></button>
+  <button class="tool" id="pin-button" title="Pin this interval for comparison" aria-label="Pin selected interval"><svg><use href="#pin"/></svg><span>Pin</span></button>
+</div>
+</article>
+</div>
+<p class="footnote" id="scope-note">Each line shows 100 ms fluctuations on its own scale. Drag to seek. Select any outlined channel to add it. Training recordings include the five body IMUs.</p>
+<div id="details">
+<div class="subnav" role="group" aria-label="Explore the selected recording">
+  <button aria-pressed="true">Action log</button><button aria-pressed="false">Compare<span id="pinned-dot"></span></button><button aria-pressed="false">Ask the timeline</button>
+</div>
+<div id="log" class="subview">
+  <div class="split-head"><h2>Every interval</h2><div class="log-tools"><button class="subtle" id="predict-now">Run classifier <svg><use href="#forward"/></svg></button><button class="subtle" id="export-log"><svg><use href="#down"/></svg> Export labels</button></div></div>
+  <div id="event-list"></div>
+</div>
+<div id="compare" class="subview" hidden></div>
+<div id="ask" class="subview" hidden></div>
+</div>
+</section>
+<section id="coverage" class="view" hidden>
+<div class="lead"><div><h1>Who did what, and where?</h1><p>Choose a room, a participant cell or an action to open the matching recordings.</p></div>
+<div class="map-controls"><select id="coverage-split" aria-label="Coverage split"><option value="">Both splits</option><option value="train">Train</option><option value="test">Test</option></select><button class="button" id="export-data"><svg><use href="#down"/></svg>Interval CSV</button></div></div>
+<div id="room-overview"></div>
+<div class="map-panels">
+ <div class="box people-map">
+   <div class="strip"><span class="tag">Participant × room</span><span>Recordings</span></div>
+   <div id="heatmap"></div>
+   <p class="footnote">Each cell counts one person’s recordings in one room. Darker cells mean more recordings within this split. A dash marks an empty cell.</p>
+ </div>
+ <div class="box action-map">
+  <div class="strip"><span class="tag">30 actions</span><select id="coverage-room" aria-label="Action counts by room"><option value="">All rooms</option><option>Bedroom</option><option>Study room</option><option>Dining room</option></select><select id="coverage-unit" aria-label="Action measure"><option value="count">Intervals</option><option value="time">Seconds</option></select></div>
+  <div id="room-key"></div>
+  <div id="frequency"></div>
+ </div>
+</div>
+<p class="footnote">The same 16 people appear in both splits. The intervals follow the prompts in the 2025 release. Select Interval CSV to save the full list for the chosen split and room.</p>
+</section>
+<section id="sensors" class="view" hidden>
+<div class="lead"><div><h1>Which sensors matter?</h1><p>Try any of 31 combinations of five IMUs on the same 1,650 test intervals.</p></div>
+<button id="download-predictions" class="button"><svg><use href="#down"/></svg> Predictions CSV</button></div>
+<div class="sensors-grid">
+  <div class="box mannequin">
+    <div class="strip"><span class="tag">Sensor placement</span><span id="enabled"></span></div>
+    <div class="figure">
+      <svg id="body" viewBox="0 0 920 780" aria-hidden="true">
+        <path class="guides" d="M460 26V745M207 92H713M207 339H713M207 417H713"/>
+        <ellipse cx="460" cy="722" rx="136" ry="15" fill="var(--selected)" stroke="none"/>
+        <g class="silhouette">
+          <path d="M437 121v28l-41 13 64 67 64-67-41-13v-28"/>
+          <path d="M460 39q-48 0-43 54c-5-1-3 18 5 23q14 32 38 32t38-32c8-5 10-24 5-23q5-54-43-54Z"/>
+          <path d="M417 88h86m-80 0q2 30 28 14l4-12h10l4 12q26 16 28-14" fill="none"/>
+          <path id="arm" d="M344 212l-31 59-37 59q-15 19-16 38t9 20l19-23 2 6q5 3 10-21l44-52 34-62"/>
+          <use href="#arm" transform="translate(920 0) scale(-1 1)"/>
+          <path d="M388 666l-8 24-35 16q-11 17 8 17h74l7-52m98-5 8 24 35 16q11 17-8 17h-74l-7-52"/>
+          <path class="trousers" d="M390 354l-11 67 8 131-5 130h55l8-127 15-106 15 106 8 127h55l-5-130 8-131-11-67Z"/>
+          <path d="M385 393l37 39m113-39-37 39" fill="none"/>
+          <path class="shirt" d="M425 151q35 41 70 0l49 15q18 6 28 27l28 51-49 25-22-41-5 71 13 74q-77 13-154 0l13-74-5-71-22 41-49-25 28-51q10-21 28-27Z"/>
+          <path d="M273 325l31 21m343-21-31 21" stroke-width="12"/>
+        </g>
+        <g id="markers"></g>
+      </svg>
+      <div id="zones" role="group" aria-label="Toggle devices, with left and right from the wearer’s perspective"></div>
+    </div>
+    <div class="presets" aria-label="Device combinations"><button data-set="31">All five</button><button data-set="6">Wrists</button><button data-set="24">Pockets</button><button data-set="1">Glasses</button></div>
+  </div>
+  <div class="box scores">
+    <div class="strip"><span class="tag">Test accuracy</span><span class="mode">MLP · 30 classes</span></div>
+    <div class="score-inner">
+      <div class="score-head"><div><strong id="acc"></strong><p id="numerator"></p></div><div id="diff"></div></div>
+      <div id="mask-chart" role="group" aria-label="Accuracy of each device combination"></div>
+      <div class="rank-caption">31 combinations, ordered by sensor count. Select a bar to inspect it.</div>
+      <div class="fine" id="shift"></div>
+    </div>
+  </div>
+</div>
+<div class="lab-caption"><strong>Independent classification experiment</strong><p>We trained a multilayer perceptron (MLP) on the 682 training recordings and evaluated it on the 171 test recordings. The model receives known action boundaries. Its classification accuracy cannot be compared with XRFMamba’s localization mAP.</p></div>
+<div class="examples box">
+  <div class="strip"><span class="tag">Live prediction</span><div class="example-btns"><button id="mistake">Find an error</button><button id="sample-new">Next example <svg><use href="#forward"/></svg></button></div></div>
+  <div class="example-inside">
+    <div><p class="micro" id="item-id"></p><h3 id="true"></h3><p id="verdict" aria-live="polite"></p><button class="subtle" id="open-example">Open in explorer <svg><use href="#forward"/></svg></button></div>
+    <div id="top-classes"></div>
+  </div>
+  <div class="quick-test">
+    <span class="tag">Try another set</span>
+    <div class="presets" role="group" aria-label="Classify the same example with another sensor set"><button data-set="31">All five</button><button data-set="6">Wrists</button><button data-set="24">Pockets</button><button data-set="1">Glasses</button></div>
+    <button class="subtle" id="water">Show pouring example <svg><use href="#forward"/></svg></button>
+  </div>
+</div>
+<p class="footnote">The browser runs the saved network on features from this interval. Percentages are softmax scores. They can be high even when the answer is wrong.</p>
+<section id="confidence">
+  <div class="split-head"><h2>Can a high score be wrong?</h2><button id="inspect-error" class="subtle" disabled>Inspect a retained error <svg><use href="#forward"/></svg></button></div>
+  <p>Keep only intervals whose highest softmax score reaches the cutoff. How many mistakes survive?</p>
+  <div class="score-filter box">
+    <div><label for="cutoff">Minimum score <output id="cutoff-display" for="cutoff">95%</output></label>
+      <input id="cutoff" type="range" min="0" max="99" step="1" value="95">
+      <div class="ends"><span>0% · Keep all</span><span>99%</span></div>
+    </div>
+    <div id="kept" aria-live="polite"></div>
+  </div>
+  <div class="footnote" id="observed"></div>
+</section>
+<div class="breakdown">
+  <div class="split-head"><h2>Where does it go wrong?</h2><select id="rank-classes" aria-label="Sort action statistics"><option value="errors">Most errors</option><option value="low">Lowest recall</option><option value="high">Highest recall</option><option value="name">By name</option></select></div>
+  <p>Choose an action to inspect one of its test intervals. Recall counts correct predictions among all examples of that action.</p>
+  <div class="class-row colnames"><span>Reference action</span><span>Recall</span><span>Correct</span><span>One common error</span></div>
+  <div id="class-list"></div>
+  <button class="button" id="all-classes">Show all 30 classes</button>
+</div>
+<details class="box lab-notes"><summary>Training curve and model details</summary>
+ <div id="training"></div><p id="training-note"></p>
+ <a href="research/notes.html#data-lab" class="subtle">Experimental protocol and source files →</a>
+</details>
+</section>
+</main>
+<footer class="shell"><span>Independent course tool built on the original XRF V2 dataset (Lan et al., 2025).</span><a href="research/notes.html#data-lab">Data &amp; methods ↗</a><a href="index.html">Return to project ↑</a></footer>
+</body>
+</html>

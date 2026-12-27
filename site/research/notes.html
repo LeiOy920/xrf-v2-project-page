@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f2">
+<title>Sources and reproducibility · XRF V2</title>
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../style.css">
+<style>
+#notes{width:min(88%,800px);margin:auto;padding:clamp(30px,5vw,70px) 0 72px;overflow-wrap:anywhere}
+#notes h1,#notes h2,#notes h3{font-family:var(--display);font-weight:500;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+#notes h1{font-size:clamp(35px,6vw,63px);margin:44px 0 22px;word-spacing:normal}
+#notes h2{font-size:clamp(28px,4vw,38px);margin:42px 0 16px;padding-top:26px;border-top:1px solid var(--rule,#cdd1d6)}
+#notes h3{font-size:clamp(23px,3vw,28px);margin:30px 0 10px}
+#notes p{font:clamp(15px,2vw,16px)/1.7 var(--sans,Inter,sans-serif);color:#3f4c60;margin:12px 0}
+#notes a{color:var(--mint);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#notes a:hover{color:var(--ink,#172337)}
+#notes code,#notes .home{font:14px/1.6 var(--mono)}
+#notes .files{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px}
+#notes .home{display:inline-block}
+#notes .home:last-child{margin-top:32px}
+</style>
+</head>
+<body>
+<main id="notes">
+<a class="home" href="../index.html#citation">← Citation &amp; resources</a>
+<h1>Sources and reproducibility</h1>
+<p>This independent course project explains <a href="https://doi.org/10.1145/3749521">XRF V2</a> by Bo Lan et al., ACM IMWUT 9(3), Article 98, September 2025. We use the original 2025 release from the <a href="https://github.com/airslab2020/XRFV2#xrfv2">authors’ repository</a> and <a href="https://www.kaggle.com/datasets/anonymous20251/xrfv2dataset">Kaggle dataset</a>. All XRFMamba results come from the paper. We link to the June 2026 follow-up, <a href="https://github.com/airslab2020/XRFV2#xrfv2-plus-update" target="_blank" rel="noopener">XRFv2 Plus</a>, and its <a href="https://doi.org/10.5281/zenodo.20564312" target="_blank" rel="noopener">Zenodo preprint</a> for reference only.</p>
+
+<h2>Published figures and results</h2>
+<p>The main page opens directly with the paper title, authors and resource links, without a navigation header. Six numbered sections follow the introductory video, from Overview through Citation.</p>
+<p><strong>01 · Overview and 02 · Dataset.</strong> Figs. 1–4 show the sensing setup, three rooms, audio prompts and sample recordings. The detailed signals in Fig. 4 are from the bedroom. Table 2 lists actions by room. Section 3.4 and Table 3 give the recording totals and the 682/171 train–test split.</p>
+<p><strong>03 · Method.</strong> Fig. 7 shows the complete XRFMamba architecture in a single diagram. Follow the Wi-Fi and IMU streams from projection and fusion to the predicted action labels and time intervals.</p>
+<p><strong>4.1 Temporal action localization.</strong> Table 4 supplies the model scores and parameter counts. Fig. 11 shows predictions in each room.</p>
+<p><strong>4.2 Action summarization.</strong> Appendix E.1 supplies the bedroom example and three model responses. Fig. 9 explains the response meaning consistency metric. Table 6 and Fig. 12 report the evaluation across examples, including the human judges’ mean score of 0.802. Fig. 13 illustrates applications.</p>
+<p><strong><a href="../index.html#device-combinations">4.3 Device combinations</a>.</strong> The explorer uses the same <a href="../figure.js" download>figure.js</a> renderer and six sensor positions as the Dataset section. The pose stays still so you can select a wearable or toggle ambient Wi-Fi. The five presets and 21 bars use the <a href="../data/paper.js" download>published Fig. 15 scores</a>. For untested combinations, the explorer displays “Not reported in Fig. 15” and highlights configurations that include all selected sensors. Expand Fig. 16 to compare results by device count.</p>
+
+<h2>Video and wearable previews</h2>
+<p>Our <a href="../assets/videos/XRFV2-Explainer.mp4">78-second explainer</a> was rendered at native 1920 × 1080 resolution. Its study-room sequence illustrates how signals can produce a timeline and a summary. The example traces and answers in the film are illustrative.</p>
+<p>In <a href="../index.html#dataset">02 · Dataset</a>, a 3D figure shows six placements from Fig. 1. Two watches sit on the wrists, two phones in the pockets, and the remaining sensors are in the earbuds and glasses. The walk is illustrative. Each short IMU plot comes from a real test interval with its own clock. The <a href="../assets/data/previews6.js" download>six preview records</a> include the recording IDs, interval bounds and measured values.</p>
+
+<h2>Independent course experiments</h2>
+<p>The two analyses below use released annotations and published scores. Neither requires retraining XRFMamba. Run the commands from the site root with Python 3.</p>
+<h3 id="timing">01 · Timing perturbation</h3>
+<p>For each of 1,650 test intervals, we delay a copy of the same length and measure its temporal intersection over union (tIoU) with the original. We keep copies that meet or exceed the selected threshold, even if they extend beyond the recording. With a 750 ms delay, 850 intervals pass at 0.80 and just three pass at 0.90. This isolates the effect of timing error.</p>
+<p>Run <code>python3 research/timing/durations.py</code> to rebuild the duration histogram. The script accepts a local path to <code>imu_annotations.json</code> or downloads the original annotations. It checks all 171 test records on the 50 Hz grid, including the last frame.</p>
+<p class="files"><a href="timing/durations.py" download>durations.py</a><a href="timing/README.md">Timing protocol</a></p>
+<h3 id="runs">02 · Run-to-run separation</h3>
+<p>Appendix D, Table 11 lists ten runs each for XRFMamba and WiFiTAD. Each cell in the 10 × 10 matrix subtracts one WiFiTAD score from one XRFMamba score at the same threshold. At tIoU 0.60, XRFMamba wins 79 comparisons. From 0.75 through 0.95 it wins all 100 at each tested threshold. The cells reuse the same 20 runs and cannot be treated as independent trials.</p>
+<p>Run <code>python3 research/runs/analyze.py</code> with the CSV beside the script. Then run <code>python3 research/bundle.py</code> to refresh the browser data.</p>
+<p class="files"><a href="runs/runs.csv" download>runs.csv</a><a href="runs/analyze.py" download>analyze.py</a><a href="runs/results.json" download>results.json</a><a href="bundle.py" download>bundle.py</a><a href="runs/README.md">Comparison protocol</a></p>
+
+<h2 id="data-lab">Interactive Lab</h2>
+<p>The three tools run offline using processed data. The same 16 participants appear in both splits. The 682 training recordings contain 6,519 prompted intervals and the 171 test recordings contain 1,650. Physical movement can begin before or after a prompt.</p>
+<h3><a href="../lab.html#explorer">Recordings</a></h3>
+<p>Search all 853 recordings. Each plotted point summarizes 100 ms of signal variation, scaled separately for each device and recording. The trace CSV contains relative values from 0 to 1. Comparing two intervals stretches each to the full plot width. Timeline answers come from counting, adding and looking up labeled intervals.</p>
+<p>Five body IMUs are available throughout. The test split also includes 167 Wi-Fi and 167 earbud traces. We omit an extra stream if any prompt boundary differs from the body IMUs by at least 100 ms. This leaves 165 test recordings with all seven traces.</p>
+<h3><a href="../lab.html#coverage">Coverage</a></h3>
+<p>The heatmap counts recordings for each participant and room. The bars count intervals or sum their durations for 30 actions. The interval CSV follows the selected split and room. Its endpoints use seconds on the 50 Hz annotation grid, with each end excluded.</p>
+<h3><a href="../lab.html#sensors">Sensor lab</a></h3>
+<p>We trained a separate 30-class multilayer perceptron (MLP) using known interval boundaries. Its classification accuracy cannot be compared with XRFMamba’s localization mAP. It also gives no estimate of performance on unseen participants.</p>
+<p>The model uses 44 features per device from the original 50 Hz IMU readings at the glasses, wrists and pockets. Five availability bits bring the input to 225 values. Each training example receives a random nonempty subset of the five sensors. The final checkpoint comes from epoch 120.</p>
+<p>The chart uses saved results for all 31 subsets. The browser runs a fresh forward pass for the selected example and computes unrounded softmax scores for the cutoff. With all five sensors, the model gets 1,619 of 1,650 intervals right (98.12%). At a 95% cutoff, 14 of the 1,602 retained predictions are still wrong.</p>
+<p class="files"><a href="lab/README.md">Rebuild guide</a><a href="lab/train/README.md">Training traces</a><a href="lab/test/README.md">Test alignment</a><a href="lab/mlp/README.md">Model protocol</a><a href="lab/mlp/mlp.py" download>Training script</a><a href="lab/mlp/export.py" download>Browser export</a><a href="lab/mlp/mlp.npz" download>Checkpoint</a></p>
+
+<h2>Credits</h2>
+<p>Paper figures and published results are credited to Lan et al. The wearable figure uses the skeleton of the <a href="https://grab3d.com/models/characters/man-base-character/">Grab3D CC0 rigged base mesh</a>. The local typefaces are <a href="../assets/fonts/newsreader-LICENSE.txt">Newsreader</a>, <a href="../assets/fonts/inter-LICENSE.txt">Inter</a> and <a href="../assets/fonts/ibm-plex-LICENSE.txt">IBM Plex Mono</a>, distributed under the SIL Open Font License.</p>
+<a class="home" href="../index.html#supplementary">← Supplementary analysis</a>
+</main>
+</body>
+</html>

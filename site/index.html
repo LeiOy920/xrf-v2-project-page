@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>XRF V2 · Action Summarization with Wi-Fi and Wearable IMUs</title>
+  <meta name="description" content="Explore the XRF V2 multimodal dataset, XRFMamba and action summarization in Lan et al., ACM IMWUT 2025. Includes independent course analyses and a local data lab.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chapters.css">
+  <link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="css/wearables3d.css">
+  <script defer src="data/paper.js"></script>
+  <script defer src="assets/data/durations.js"></script>
+  <script defer src="assets/data/scores.js"></script>
+  <script defer src="assets/data/motion.js"></script>
+  <script defer src="assets/data/ink.js"></script>
+  <script defer src="figure.js"></script>
+  <script defer src="assets/data/previews6.js"></script>
+  <script defer src="js/wearables3d.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#overview">Skip to overview</a>
+<main class="wrap">
+  <div class="hero-band">
+    <div class="kicker">ACM IMWUT 2025 · Article 98</div>
+    <h1><em>XRF V2:</em> A Dataset for Action Summarization with Wi-Fi Signals, and IMUs in Phones, Watches, Earbuds, and Glasses</h1>
+    <div class="authors">
+      <span>Bo Lan<sup>1,2</sup></span> <span>Pei Li<sup>1,*</sup></span>
+      <span>Jiaxi Yin<sup>1</sup></span> <span>Yunpeng Song<sup>1</sup></span>
+      <span>Ge Wang<sup>1</sup></span> <span>Han Ding<sup>1</sup></span>
+      <span>Jinsong Han<sup>3</sup></span> <span>Fei Wang<sup>1,2,†</sup></span>
+    </div>
+    <div class="affiliation">
+      <span>¹ Xi’an Jiaotong University</span>
+      <span>² State Key Laboratory of Integrated Services Networks, Xidian University</span>
+      <span>³ Zhejiang University</span>
+    </div>
+    <p class="credits">* Co-author equal contribution. † Corresponding author.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://doi.org/10.1145/3749521" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>Paper</a>
+      <a class="btn" href="https://github.com/airslab2020/XRFV2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code</a>
+      <a class="btn" href="https://www.kaggle.com/datasets/anonymous20251/xrfv2dataset" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>Dataset</a>
+      <a class="btn" href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5H2v7h7V5H5m4 7q0 6-6 7M17 5h-3v7h7V5h-4m4 7q0 6-6 7"/></svg>BibTeX</a>
+    </div>
+    <div class="paper-plate hero-player">
+      <video id="hero-video" width="1920" height="1080" muted playsinline preload="metadata" controls
+        poster="assets/images/hero-poster.png" src="assets/videos/XRFV2-Explainer.mp4"
+        aria-label="XRF V2 explainer with on-screen text, music and sound effects" aria-describedby="overview-lead"></video>
+      <div class="film-controls" hidden>
+        <button id="hero-play">Play</button>
+        <input type="range" id="hero-seek" min="0" max="78" step="0.1" value="0" aria-label="Video position">
+        <span id="hero-time">00:00 / 01:18</span>
+        <button id="hero-mute">Unmute</button>
+      </div>
+    </div>
+    <div class="stats">
+      <a href="#dataset"><strong>853</strong> sequences</a>
+      <a href="#dataset"><strong>16h 16m</strong> sensor data</a>
+      <a href="#dataset"><strong>16</strong> participants</a>
+      <a href="#dataset"><strong>3</strong> indoor settings</a>
+      <a href="#dataset"><strong>30</strong> action classes</a>
+    </div>
+  </div>
+
+  <section class="chapter" id="overview">
+    <div class="overview-top">
+      <div>
+        <div class="eyebrow">01 · Overview</div>
+        <h2>Action summarization with Wi-Fi and wearable IMUs</h2>
+      </div>
+      <p class="lead" id="overview-lead">While Human Action Recognition (HAR) has been extensively studied, action summarization using Wi-Fi and IMU signals in smart-home environments—which involves identifying and summarizing continuous actions—remains an emerging task. We present the XRF V2 dataset for indoor daily activity Temporal Action Localization (TAL) and Action Summarization, propose the XRFMamba network to capture long-term dependencies in untrimmed sensory sequences, and introduce Response Meaning Consistency (RMC) to evaluate action summarization.</p>
+    </div>
+    <div class="triptych">
+      <article><h3>(1) XRF V2 Dataset</h3><p>16 participants perform continuous indoor actions across three environments (dining room, study room, and bedroom), covering 30 unique actions with synchronized Wi-Fi signals, wearable IMUs, and video.</p></article>
+      <article><h3>(2) Task, Method &amp; Metric</h3><p>Introduces action summarization with Wi-Fi and IMU signals, designs XRFMamba for temporal action localization (78.74 mAP@avg, 35% fewer parameters than WiFiTAD), and defines Response Meaning Consistency (0.802 mRMC).</p></article>
+      <article><h3>(3) Smart Home Intelligent Agents</h3><p>Demonstrates that continuous wearable and Wi-Fi sensory data combined with LLMs enable personal, health, and home assistants for task reminders, personalized health monitoring, and climate control.</p></article>
+    </div>
+    <figure>
+      <div class="paper-plate"><img loading="lazy" src="assets/images/fig-01.png" width="1380" height="401" alt="XRF V2 multimodal sensing, temporal action localization tuples, LLM prompts, and smart-home agent applications."></div>
+      <figcaption><b>Fig. 1</b> XRF V2 combines Wi-Fi signals, wearable IMUs, and synchronized video; TAL produces timed action tuples for LLM-based intelligent agents across smart-home applications.</figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter" id="dataset">
+    <div class="eyebrow">02 · Dataset</div>
+    <h2>Three rooms, 30 everyday actions</h2>
+    <p class="lead">The researchers retained 853 sequences from 880 recordings, totaling 16 h 16 min 8 s. Some actions, such as pouring water, appear in every room. Others depend on the setting.</p>
+    <div class="section-line">
+      <h3>Experimental scenarios</h3>
+      <div class="switch" id="rooms" role="group" aria-label="Experimental scenario"></div>
+    </div>
+    <div class="duo scenarios">
+      <figure>
+        <div class="paper-plate"><img id="layout" loading="lazy" src="assets/images/fig-02-bedroom.png" width="1031" height="1033" alt="Bedroom sensor layout"></div>
+        <figcaption><b>Fig. 2</b> <span id="room-caption"></span></figcaption>
+      </figure>
+      <div>
+        <div class="mini-title" id="room-title"></div>
+        <ol id="actions"></ol>
+        <table id="counts">
+          <caption class="mini-title">Table 3 · Sequence split</caption>
+          <thead><tr><th>Setting</th><th>Train</th><th>Test</th><th>Total</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="part">
+      <h3>Wearable sensor placements</h3>
+      <p class="intro">One Wi-Fi transmitter and three receivers occupy the corners of a 3.1 m × 2.4 m rectangle. Six inertial measurement units (IMUs) capture motion at the wrists, in both trouser pockets, at the ears and on the glasses.</p>
+      <div id="wearable-stage" class="wearable-stage"></div>
+    </div>
+    <div class="part">
+      <div class="section-line">
+        <h3>Multimodal action sequences</h3>
+        <div class="switch" id="sequences" role="group" aria-label="Action sequence room"></div>
+      </div>
+      <figure>
+        <div class="paper-plate"><img id="sequence" loading="lazy" src="assets/images/fig-04-bedroom.png" width="1756" height="129" alt="Bedroom action sequence"></div>
+        <figcaption><b>Fig. 4</b> <span id="sequence-caption"></span> The detailed sensor traces below cover the bedroom example only.</figcaption>
+      </figure>
+      <div class="section-line">
+        <div class="mini-title">Bedroom · Sensor traces</div>
+        <div class="switch" id="tracks" role="group" aria-label="Highlight a bedroom sensor modality"></div>
+      </div>
+      <figure class="signals">
+        <div class="paper-plate"><div id="detail"><img loading="lazy" width="1756" height="1321" src="assets/images/fig-04-bedroom-signals.png" alt="Six wearable IMU traces above three Wi-Fi channel state information plots, aligned over the bedroom sequence"></div></div>
+        <figcaption><b>Fig. 4</b> Compare wearable motion with changes in Wi-Fi channel state information (CSI) over the same interval.</figcaption>
+      </figure>
+      <details>
+        <summary>How are actions annotated?</summary>
+        <p>Audio prompts guide one participant through a sequence. The system records the start and end of each prompt as the action boundaries. Movement can lead or lag these cues. Each interval has a single dominant action, so the labels omit concurrent activity such as answering the phone while walking.</p>
+        <figure>
+          <div class="paper-plate"><img loading="lazy" src="assets/images/fig-03.png" width="2987" height="817" alt="Action prompts, volunteer movements and automatically recorded labels"></div>
+          <figcaption><b>Fig. 3</b> Audio-guided annotation and its limitations (Sections 3 and 8.2).</figcaption>
+        </figure>
+      </details>
+    </div>
+  </section>
+
+  <section class="chapter" id="method">
+    <div class="eyebrow">03 · Method</div>
+    <h2>XRFMamba architecture</h2>
+    <p class="lead">XRFMamba projects and fuses Wi-Fi CSI and wearable IMU streams, applies Temporal Signal Semantic Embedding (TSSE) and a bidirectional Mamba backbone to capture long-term dependencies in untrimmed sensory sequences, and uses a pyramidal prediction head with temporal NMS to output action categories with start and end times.</p>
+    <figure>
+      <div class="paper-plate"><img id="model" loading="lazy" width="2140" height="495" src="assets/images/fig-07.png" alt="XRFMamba architecture: projection, weighted fusion, TSSE embedding, bidirectional Mamba backbone, pyramidal prediction head, and NMS."></div>
+      <figcaption><b>Fig. 7</b> Overall architecture of XRFMamba (Section 5).</figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter" id="results">
+    <div class="eyebrow">04 · Results</div>
+    <h2>From action boundaries to answers</h2>
+    <div class="section-line"><h3>4.1 Temporal action localization</h3><span class="mini-title">Table 4 · Seven models</span></div>
+    <p class="intro">XRFMamba scores <strong>78.74 mAP@avg</strong>, 5.49 points above WiFiTAD’s 73.25. It uses <strong>35% fewer parameters</strong> (78.38M vs. 121.06M). Raising the temporal intersection over union (tIoU) threshold requires a closer match between predicted and annotated intervals.</p>
+    <div class="duo benchmark">
+      <figure>
+        <label for="threshold">tIoU threshold <output id="value" for="threshold"></output></label>
+        <input id="threshold" type="range" min="0" max="9" value="5" step="1">
+        <svg id="plot" viewBox="0 0 500 256" role="img" aria-label="Mean average precision against tIoU thresholds from 0.50 to 0.95"></svg>
+        <figcaption><b>Table 4</b> mAP versus tIoU. Select a point or move the slider to rank the models at that threshold.</figcaption>
+      </figure>
+      <div>
+        <table id="scores">
+          <caption class="mini-title" id="score-title" aria-live="polite"></caption>
+          <thead><tr><th>Model</th><th id="metric">mAP</th><th>mAP@avg</th><th>Params</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note">mAP@avg averages the ten thresholds from 0.50 to 0.95 in steps of 0.05. Params gives the number of model parameters in millions.</p>
+      </div>
+    </div>
+    <div class="section-line">
+      <div class="mini-title">Ground truth and predictions</div>
+      <div class="switch" id="scenes" role="group" aria-label="Localization example room"></div>
+    </div>
+    <figure>
+      <div class="paper-plate"><img id="pred" loading="lazy" src="assets/images/fig-11-bedroom.png" width="4176" height="1262" alt="Bedroom ground truth and predicted actions"></div>
+      <figcaption><b>Fig. 11</b> <span id="prediction-caption"></span> Compare the labels and boundaries in each model’s row with the annotated sequence.</figcaption>
+    </figure>
+
+    <div class="part">
+      <h3>4.2 Action summarization</h3>
+      <p class="intro">A language model receives a sequence of timed actions and a question. A small error in the boundaries may leave the answer unchanged, while a missing action can change its meaning.</p>
+      <div class="duo summary-study">
+        <article class="qa">
+          <div class="mini-title">Appendix E.1 · Bedroom · 68 s</div>
+          <div id="timeline"></div>
+          <h4>Did the user read a book before lying down?</h4>
+          <div class="switch" id="answers" role="group" aria-label="Language model"></div>
+          <blockquote id="answer" aria-live="polite"></blockquote>
+          <p class="note">Verbatim LLM responses from Appendix E.1</p>
+        </article>
+        <div>
+          <div class="mini-title">Table 6 · Answer agreement</div>
+          <div class="result-number">0.802 <small>mRMC</small></div>
+          <p>Five human auditors compared answers based on predicted and annotated actions. They judged 342 pairs per language model, two per test sequence. The mean RMC covers all three models.</p>
+          <dl class="llms">
+            <div><dt>ChatGPT-4o</dt><dd>0.803</dd></div>
+            <div><dt>Qwen2.5-Plus</dt><dd>0.800</dd></div>
+            <div><dt>DeepSeek-V3</dt><dd>0.803</dd></div>
+          </dl>
+          <figure>
+            <div class="paper-plate"><img loading="lazy" src="assets/images/fig-12.svg" width="464" height="166" alt="Response Meaning Consistency scores for three language models across five auditors"></div>
+            <figcaption><b>Fig. 12</b> RMC scores by auditor and language model.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <details>
+        <summary>Evaluation pipeline &amp; smart-home applications (Figs. 9 &amp; 13)</summary>
+        <figure><div class="paper-plate"><img loading="lazy" src="assets/images/fig-09.png" width="1059" height="479" alt="A judge compares two answers to the same question, one from annotated actions and one from predictions"></div><figcaption><b>Fig. 9</b> Auditors award one point when the answers agree in meaning and zero otherwise.</figcaption></figure>
+        <figure><div class="paper-plate"><img loading="lazy" src="assets/images/fig-13.png" width="1136" height="787" alt="Personal, health and home assistant applications"></div><figcaption><b>Fig. 13</b> Proposed applications include reminders, health monitoring and indoor temperature control.</figcaption></figure>
+      </details>
+    </div>
+
+    <div class="part" id="device-combinations">
+      <h3>4.3 Device combinations</h3>
+      <p class="intro">XRF V2 adapts flexibly across consumer device subsets. Toggle sensors on the 3D figure or select any of the 21 reported configurations in Fig. 15 to inspect how performance scales from a single right-wrist smartwatch (65.81) to the full multimodal setup (78.74).</p>
+      <div class="device-presets" id="device-presets" role="group" aria-label="Representative device configurations"></div>
+      <div class="duo device-lab">
+        <div class="paper-plate sensor-board">
+          <div class="board-head"><span class="mini-title">Toggle sensors</span><button type="button" class="text-link" id="device-reset">All devices ↺</button></div>
+          <div class="device-stage">
+            <canvas id="device-canvas" aria-hidden="true"></canvas>
+            <svg id="device-overlay" role="group" aria-label="Wearable sensors on the 3D figure"></svg>
+            <button type="button" class="wifi-badge" data-toggle="wifi">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+              Ambient Wi-Fi
+            </button>
+          </div>
+          <div class="sensor-pills" id="sensor-pills" role="group" aria-label="Toggle individual sensors"></div>
+        </div>
+        <div class="case-explorer">
+          <div class="case-readout" aria-live="polite">
+            <div class="case-meta"><span class="mini-title" id="case-badge"></span><span class="case-delta" id="case-delta"></span></div>
+            <div class="result-number"><span id="score"></span> <small id="score-unit">mAP@avg</small></div>
+            <p id="selected"></p>
+            <dl class="tiou-chips" id="case-metrics"></dl>
+          </div>
+          <div class="case-chart-wrap">
+            <div class="chart-head"><span class="mini-title">21 reported configurations (Fig. 15)</span><span class="note" id="match-hint"></span></div>
+            <div class="case-bars" id="case-bars" role="group" aria-label="Select one of the 21 reported device configurations"></div>
+            <div class="case-groups" aria-hidden="true"><span>1 device</span><span>2</span><span>3</span><span>4</span><span>5–7</span></div>
+          </div>
+          <div class="case-compare">
+            <div class="case-bar"><span id="case-label"></span><b id="case-score"></b></div>
+            <div class="meter"><div id="case-width"></div></div>
+            <div class="case-bar"><span>Case 21 · All devices</span><b id="full-score"></b></div>
+            <div class="meter"><div id="full-width"></div></div>
+          </div>
+        </div>
+      </div>
+      <details>
+        <summary>How does performance vary with device count? (Fig. 16)</summary>
+        <figure><div class="paper-plate"><img loading="lazy" src="assets/images/fig-16.svg" width="464" height="173" alt="XRFMamba mAP grouped by the number of input devices"></div><figcaption><b>Fig. 16</b> Each bar represents a tested configuration. Performance improves consistently as more complementary devices are added.</figcaption></figure>
+      </details>
+    </div>
+  </section>
+
+  <section class="chapter" id="supplementary">
+    <div class="eyebrow">05 · Supplementary Analysis</div>
+    <h2>How sensitive are the results?</h2>
+    <p class="provenance"><strong>Independent course analyses.</strong> We built the following analyses and interactive tools using the published 2025 dataset and tables. These experiments are separate from the original results reported by Lan et al.</p>
+    <div class="duo timing">
+      <div>
+        <div class="mini-title">Experiment 01 · Timing sensitivity</div>
+        <h3>How late is too late?</h3>
+        <p>Shift every annotated action by the same delay, keeping its length and label fixed. A short action loses a larger share of its overlap than a long one.</p>
+        <label for="lag">Simulated delay <output id="lagval" for="lag"></output></label>
+        <input type="range" id="lag" min="0" max="2500" value="750" step="50">
+        <label for="cut">Required tIoU <output id="cutval" for="cut"></output></label>
+        <input type="range" id="cut" min="50" max="95" value="80" step="5">
+        <button class="text-link" id="reset-time">Reset delay and tIoU ↺</button>
+      </div>
+      <div class="delay-chart paper-plate">
+        <div class="small-legend"><span>Reference</span><span>Delayed copy</span></div>
+        <div id="examples"></div>
+        <div class="survive" aria-live="polite"><strong id="retention"></strong><span id="retainText"></span></div>
+        <div class="meter"><div></div></div>
+        <p class="note" id="limit"></p>
+      </div>
+    </div>
+    <details>
+      <summary>How is the interval pass rate calculated?</summary>
+      <p>We use all 1,650 annotated intervals in the 171 test sequences. For duration <em>L</em> and delay <em>d</em> ≥ 0, the overlap is max(0, L − d). While the intervals overlap, their union lasts L + d. To reach a threshold τ, the delay must satisfy d ≤ L(1 − τ)/(1 + τ).</p>
+      <p>We test each original duration without rounding or clipping at recording edges. This pass rate isolates timing error. It cannot measure a model’s mAP.</p>
+      <a class="text-link" href="research/timing/durations.py" download>Download durations.py ↓</a>
+    </details>
+    <div class="part duo runs">
+      <div>
+        <div class="mini-title">Experiment 02 · Run-to-run separation</div>
+        <h3>When do the runs separate?</h3>
+        <p>The authors trained each model ten times. We compare every XRFMamba run with every WiFiTAD run, without assuming that their random seeds match.</p>
+        <div class="threshold-label">Choose a tIoU threshold</div>
+        <div id="choices" role="group" aria-label="Compare runs by tIoU threshold"></div>
+        <div aria-live="polite">
+          <div class="result-number"><span id="wins"></span><small> / 100 XRFMamba wins</small></div>
+          <p id="pair-story"></p>
+        </div>
+        <div class="small-legend"><span>XRFMamba wins</span><span>WiFiTAD wins</span></div>
+      </div>
+      <figure class="matrix">
+        <div class="matrix-top">WiFiTAD · run number</div>
+        <div class="matrix-body">
+          <div class="matrix-left">XRFMamba · run number</div>
+          <div id="cells" role="group" aria-label="Run comparisons. Use the arrow keys to move between cells."></div>
+        </div>
+        <figcaption id="pair" aria-live="polite"></figcaption>
+      </figure>
+    </div>
+    <details>
+      <summary>Source and calculation (Appendix D, Table 11)</summary>
+      <p>Each square subtracts the column score from the row score. Darker cells show larger differences on a scale specific to the threshold. The initial outline marks the closest pair. Select a cell or navigate with the arrow keys.</p>
+      <p>Scores separate completely from 0.75 through 0.95. The 100 comparisons reuse the same 20 published runs, so they cannot establish performance on a new participant or in a new room. We used Table 11 independently of the Table 4 benchmark and did no retraining for this analysis.</p>
+      <a class="text-link" href="research/runs/runs.csv" download>20 runs · CSV ↓</a>
+      <a class="text-link" href="research/runs/analyze.py" download>Download analyze.py ↓</a>
+    </details>
+    <div class="part">
+      <h3>Interactive Lab</h3>
+      <div class="triptych lab-links">
+        <a href="lab.html#explorer"><h4>Recordings Explorer</h4><p>Search all 853 sequences and inspect recorded actions.</p></a>
+        <a href="lab.html#coverage"><h4>Participant &amp; Action Coverage</h4><p>Compare the actions recorded for 16 participants in three rooms.</p></a>
+        <a href="lab.html#sensors"><h4>Independent Sensor Lab (30-Class MLP)</h4><p>Run a classifier in your browser with different sensor combinations.</p></a>
+      </div>
+      <p class="note">Our browser-side MLP classifies known action intervals. XRFMamba must also find the boundaries, so the MLP’s classification accuracy cannot be compared directly with localization mAP.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="citation">
+    <div class="eyebrow">06 · Citation</div>
+    <h2>Paper &amp; resources</h2>
+    <div class="duo citation-body">
+      <div>
+        <p>Bo Lan, Pei Li, Jiaxi Yin, Yunpeng Song, Ge Wang, Han Ding, Jinsong Han, and Fei Wang. 2025.</p>
+        <h3>XRF V2: A Dataset for Action Summarization with Wi-Fi Signals, and IMUs in Phones, Watches, Earbuds, and Glasses.</h3>
+        <p><em>Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies</em> 9, 3, Article 98 (September 2025), 41 pages. <a class="text-link" href="https://doi.org/10.1145/3749521">doi.org/10.1145/3749521</a></p>
+        <div class="ctas">
+          <button class="btn primary" id="copy-bib" aria-live="polite">Copy BibTeX</button>
+          <a class="text-link" href="assets/xrf-v2.bib" download>Download .bib ↓</a>
+        </div>
+        <textarea id="bib" readonly hidden aria-label="BibTeX citation"></textarea>
+      </div>
+      <div class="resources">
+        <a href="https://dl.acm.org/doi/10.1145/3749521" target="_blank" rel="noopener">ACM Digital Library <span>↗</span></a>
+        <a href="https://arxiv.org/abs/2501.19034" target="_blank" rel="noopener">Open Preprint · arXiv:2501.19034 <span>↗</span></a>
+        <a href="https://github.com/airslab2020/XRFV2" target="_blank" rel="noopener">Authors’ Code <span>↗</span></a>
+        <a href="https://www.kaggle.com/datasets/anonymous20251/xrfv2dataset" target="_blank" rel="noopener">Original XRF V2 Dataset <span>↗</span></a>
+        <a href="research/notes.html">Sources &amp; Reproducibility <span>→</span></a>
+      </div>
+    </div>
+    <aside class="follow-up" aria-labelledby="plus-title">
+      <div class="release-heading">
+        <h3 id="plus-title">Follow-up release · XRFv2 Plus</h3>
+        <span>Fei Wang · June 2026</span>
+      </div>
+      <p>XRFv2 Plus aligns the same 853 valid sequences with RGB video features, cropped Kinect depth and infrared videos, 2D/3D poses, SMPL meshes, DensePose, and relative-time labels for temporal action localization, action captioning, and action QA across 34 classes.</p>
+      <p class="note">All benchmarks, figures, and interactive analyses on this page strictly use the original 2025 XRF V2 release.</p>
+      <div class="release-links">
+        <a class="text-link" href="https://github.com/airslab2020/XRFV2#xrfv2-plus-update" target="_blank" rel="noopener">Release Notes (GitHub) ↗</a>
+        <a class="text-link" href="https://www.kaggle.com/datasets/airslab2020/xrfv2-multimodal-tal-caption-qa-no-rgb" target="_blank" rel="noopener">Dataset (Kaggle) ↗</a>
+        <a class="text-link" href="https://doi.org/10.5281/zenodo.20564312" target="_blank" rel="noopener">Preprint (Zenodo) ↗</a>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Paper, figures and tables by Lan et al. (2025). This independent course project presents the explainer, interactive page and supplementary analyses.</p>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

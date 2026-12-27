@@ -1,0 +1,40 @@
+{
+  "recordings": 171,
+  "seconds": 11808,
+  "input_files": {
+    "imu": 171,
+    "wifi": 171,
+    "airpods": 171
+  },
+  "coverage": {
+    "Wi-Fi CSI": 167,
+    "Right wrist": 171,
+    "Right pocket": 171,
+    "Glasses": 171,
+    "Left wrist": 171,
+    "Left pocket": 171,
+    "Earbuds": 167
+  },
+  "unavailable": {
+    "Wi-Fi CSI": 4,
+    "Right wrist": 0,
+    "Right pocket": 0,
+    "Glasses": 0,
+    "Left wrist": 0,
+    "Left pocket": 0,
+    "Earbuds": 4
+  },
+  "minimum_csi_channels": 167,
+  "maximum_csi_channels": 240,
+  "issues": [
+    "airpods_4_1_2.h5: Maximum boundary discrepancy 62040 ms",
+    "wifi_5_2_10.h5: Maximum boundary discrepancy 200 ms",
+    "airpods_5_2_10.h5: Maximum boundary discrepancy 200 ms",
+    "wifi_7_2_10.h5: Maximum boundary discrepancy 300 ms",
+    "airpods_7_2_10.h5: Maximum boundary discrepancy 280 ms",
+    "airpods_11_3_2.h5: Maximum boundary discrepancy 200 ms",
+    "wifi_14_2_5.h5: Maximum boundary discrepancy 100 ms",
+    "wifi_15_2_3.h5: Maximum boundary discrepancy 100 ms"
+  ],
+  "sha256": "ba7e1c267e61052b9af4e9c1cb8bdea210088d42c77173f7889c1ebfefa8a69f"
+}

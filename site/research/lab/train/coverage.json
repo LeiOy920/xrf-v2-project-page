@@ -1,0 +1,29 @@
+{
+  "recordings": 682,
+  "seconds": 46760,
+  "actions": 6519,
+  "classes": 30,
+  "scenes": {
+    "1": 182,
+    "2": 256,
+    "3": 244
+  },
+  "coverage": {
+    "Right wrist": 682,
+    "Right pocket": 682,
+    "Glasses": 682,
+    "Left wrist": 682,
+    "Left pocket": 682
+  },
+  "source_bytes": 562730800,
+  "test_mapping_check": {
+    "recordings": 171,
+    "intervals": 1650,
+    "source_ids": 34,
+    "english_labels": 30
+  },
+  "sha256": {
+    "train.js": "059528778aa12974b7cc6660ba013196607d86c198781a0c4689335f0ac62c73",
+    "annotations.json": "42fe94ff7a859f65d56fa1e880f63fa11c099a7de0398462d2e9a4646cd34d49"
+  }
+}

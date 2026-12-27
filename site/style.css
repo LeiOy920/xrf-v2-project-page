@@ -1,0 +1,63 @@
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Space;src:url(assets/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Mono;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Newsreader;src:url(assets/fonts/newsreader-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url(assets/fonts/newsreader-latin-wght-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+
+/* Shared with the interactive lab and reproducibility notes. */
+:root {
+  --paper:#f8f7f2;
+  --ink:#172337;
+  --muted:#5a6577;
+  --rule:#dfe2e8;
+  --mint:#1E4E8C;
+  --accent:#1E4E8C;
+  --accent-soft:#eef3fa;
+  --accent-border:#c9d8ec;
+  --bg:var(--paper);
+  --ice:var(--ink);
+  --pale:#3f4c60;
+  --hot:#d54a26;
+  --line:#cdd1d6;
+  --deeper:#fff;
+  --display:Newsreader,Georgia,serif;
+  --mono:Mono,monospace;
+  --nav:70px;
+  color-scheme:light;
+  scroll-behavior:smooth;
+  scroll-padding-top:var(--nav);
+}
+:root:has(> body#top),body#top{scroll-padding-top:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:16px/1.55 Inter,sans-serif;color:var(--ice);-webkit-font-smoothing:antialiased}
+::selection{background:var(--mint);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+svg text{stroke:none}
+[hidden]{display:none!important}
+.defs{width:0;height:0;position:absolute;overflow:hidden}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.wrap{width:min(88%,1180px);margin-inline:auto}
+.skip{position:fixed;top:-60px;left:4%;z-index:15;border:2px solid var(--mint);background:var(--bg);padding:8px}
+.skip:focus{top:8px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand,nav,.ctas,.btn{display:flex;align-items:center}
+.brand{gap:10px;font:560 25px/1 var(--display);letter-spacing:-.025em;white-space:nowrap}
+.brand img{width:37px}
+nav{height:100%;gap:clamp(16px,2.3vw,40px);font-size:13.5px;font-weight:490;color:var(--pale)}
+nav a{display:flex;align-items:center;position:relative;height:100%;transition:color .2s}
+nav a[aria-current],nav a:hover{color:var(--mint)}
+nav a[aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:-1px;background:currentColor;height:2px}
+.ctas{flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{justify-content:center;gap:9px;padding:0 18px;min-height:42px;border:1px solid var(--line);font-weight:540;font-size:14px;border-radius:3px;transition:background .2s,color .2s,border-color .2s}
+.btn svg{height:17px;width:17px}
+.btn:hover{border-color:var(--mint);color:var(--mint)}
+.btn.primary{background:var(--mint);border-color:var(--mint);color:white}
+.btn.primary:hover{background:#163d6f}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
